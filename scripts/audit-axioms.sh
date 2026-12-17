@@ -9,7 +9,7 @@
 # ROOT (private declarations included), computes its axioms as `#print axioms`
 # would, and fails on anything beyond propext, Classical.choice, Quot.sound
 # and the names given with --allow. So `sorry` (sorryAx), `native_decide`
-# (Lean.ofReduceBool) and declared `axiom`s fail it. It also fails if no
+# (Lean.ofReduceBool, Lean.trustCompiler) and declared `axiom`s fail it. It also fails if no
 # declaration matches, so a wrong ROOT cannot pass silently.
 set -euo pipefail
 

@@ -17,7 +17,7 @@ on:
         required: true
         type: string
       allow-axioms:
-        description: Space-separated extra axioms to allow, e.g. "Lean.ofReduceBool". Empty by default.
+        description: Space-separated extra axioms to allow, e.g. "Lean.ofReduceBool Lean.trustCompiler" for native_decide. Empty by default.
         required: false
         type: string
         default: ""

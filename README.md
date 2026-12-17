@@ -30,7 +30,7 @@ jobs:
     uses: SZabolotnii/lean-ci/.github/workflows/lean.yml@v1
     with:
       roots: "PATP HLPATP"            # top-level modules = namespace roots
-      # allow-axioms: "Lean.ofReduceBool"   # only if native_decide is intended
+      # allow-axioms: "Lean.ofReduceBool Lean.trustCompiler"  # only if native_decide is intended
 ```
 
 Badge for the README (replace `OWNER/REPO`):

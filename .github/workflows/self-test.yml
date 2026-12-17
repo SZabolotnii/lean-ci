@@ -36,4 +36,4 @@ jobs:
           done
       - name: --allow admits native_decide
         working-directory: test
-        run: bash ../scripts/audit-axioms.sh --allow Lean.ofReduceBool BadNativeDecide
+        run: bash ../scripts/audit-axioms.sh --allow Lean.ofReduceBool --allow Lean.trustCompiler BadNativeDecide
