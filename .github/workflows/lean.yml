@@ -1,0 +1,54 @@
+# Reusable workflow: lake build + axiom audit.
+#
+# Call it from a Lean repository:
+#
+#   jobs:
+#     lean:
+#       uses: SZabolotnii/lean-ci/.github/workflows/lean.yml@v1
+#       with:
+#         roots: "PATP HLPATP"
+name: Lean build and axiom audit
+
+on:
+  workflow_call:
+    inputs:
+      roots:
+        description: Space-separated top-level modules to import and audit, e.g. "PATP HLPATP".
+        required: true
+        type: string
+      allow-axioms:
+        description: Space-separated extra axioms to allow, e.g. "Lean.ofReduceBool". Empty by default.
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    name: lake build + axiom audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      # Installs the toolchain from lean-toolchain, fetches the Mathlib cache
+      # when the project uses Mathlib, and runs `lake build`.
+      - uses: leanprover/lean-action@v1
+
+      - uses: actions/checkout@v4
+        with:
+          repository: SZabolotnii/lean-ci
+          ref: v1
+          path: .lean-ci
+
+      - name: Audit axioms
+        env:
+          ROOTS: ${{ inputs.roots }}
+          ALLOW: ${{ inputs.allow-axioms }}
+        run: |
+          args=()
+          for a in $ALLOW; do args+=(--allow "$a"); done
+          # shellcheck disable=SC2086
+          bash .lean-ci/scripts/audit-axioms.sh ${args[@]+"${args[@]}"} $ROOTS

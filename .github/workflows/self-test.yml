@@ -1,0 +1,39 @@
+# Tests scripts/audit-axioms.sh on a small project without Mathlib:
+# the clean library must pass, each bad one must fail.
+name: Self-test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: test
+      - name: Clean library passes
+        working-directory: test
+        run: bash ../scripts/audit-axioms.sh Demo
+      - name: Wrong root fails
+        working-directory: test
+        run: "! bash ../scripts/audit-axioms.sh Mismatch"
+      - name: Bad libraries fail
+        working-directory: test
+        run: |
+          for lib in BadSorry BadPrivateSorry BadAxiom BadNativeDecide; do
+            if bash ../scripts/audit-axioms.sh "$lib"; then
+              echo "::error::$lib passed but must fail"; exit 1
+            fi
+            echo "$lib fails as expected"
+          done
+      - name: --allow admits native_decide
+        working-directory: test
+        run: bash ../scripts/audit-axioms.sh --allow Lean.ofReduceBool BadNativeDecide
