@@ -34,6 +34,7 @@ names() { local out=""; for n in "$@"; do out+="\`$n, "; done; echo "[${out%, }]
 dir=$(mktemp -d)
 file="$dir/CheckAxioms.lean"
 {
+  echo "import Lean"
   for r in "${roots[@]}"; do echo "import $r"; done
   echo
   echo "open Lean Elab Command"
