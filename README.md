@@ -53,9 +53,9 @@ bash <(curl -sL https://raw.githubusercontent.com/SZabolotnii/lean-ci/v1/scripts
 
 ## Versions
 
-Callers pin `@v1`. The `v1` tag moves to compatible fixes; a change that can
-break a caller gets `v2`. The workflow fetches the audit script at the same
-major tag. `.github/workflows/self-test.yml` checks the script against clean and
+Callers pin `@v1`, a branch that moves to compatible fixes; a change that can
+break a caller gets `v2`. The workflow fetches the audit script from the same
+`v1` branch. `.github/workflows/self-test.yml` checks the script against clean and
 deliberately broken libraries in `test/` on every push.
 
 ## New repositories
