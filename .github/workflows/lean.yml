@@ -42,6 +42,15 @@ jobs:
       # when the project uses Mathlib, and runs `lake build`.
       - uses: leanprover/lean-action@v1
 
+      # Builds the audited libraries explicitly: a lakefile without
+      # @[default_target] makes the plain `lake build` above build nothing.
+      - name: Build roots
+        env:
+          ROOTS: ${{ inputs.roots }}
+        run: |
+          # shellcheck disable=SC2086
+          lake build $ROOTS
+
       - uses: actions/checkout@v4
         with:
           repository: SZabolotnii/lean-ci
