@@ -25,6 +25,9 @@ jobs:
       - name: Wrong root fails
         working-directory: test
         run: "! bash ../scripts/audit-axioms.sh Mismatch"
+      - name: --ns adds a namespace without a module
+        working-directory: test
+        run: bash ../scripts/audit-axioms.sh --ns Other Mismatch
       - name: Bad libraries fail
         working-directory: test
         run: |

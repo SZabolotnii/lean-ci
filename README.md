@@ -30,6 +30,7 @@ jobs:
     uses: SZabolotnii/lean-ci/.github/workflows/lean.yml@v1
     with:
       roots: "PATP HLPATP"            # top-level modules = namespace roots
+      # extra-namespaces: "CFPLS"       # namespace roots that are not module names
       # allow-axioms: "Lean.ofReduceBool Lean.trustCompiler"  # only if native_decide is intended
 ```
 

@@ -16,6 +16,11 @@ on:
         description: Space-separated top-level modules to import and audit, e.g. "PATP HLPATP".
         required: true
         type: string
+      extra-namespaces:
+        description: Space-separated extra namespace roots to audit that are not module names, e.g. "CFPLS". Empty by default.
+        required: false
+        type: string
+        default: ""
       allow-axioms:
         description: Space-separated extra axioms to allow, e.g. "Lean.ofReduceBool Lean.trustCompiler" for native_decide. Empty by default.
         required: false
@@ -47,8 +52,10 @@ jobs:
         env:
           ROOTS: ${{ inputs.roots }}
           ALLOW: ${{ inputs.allow-axioms }}
+          NSS: ${{ inputs.extra-namespaces }}
         run: |
           args=()
           for a in $ALLOW; do args+=(--allow "$a"); done
+          for n in $NSS; do args+=(--ns "$n"); done
           # shellcheck disable=SC2086
           bash .lean-ci/scripts/audit-axioms.sh ${args[@]+"${args[@]}"} $ROOTS
