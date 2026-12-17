@@ -25,6 +25,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Limits the token the called workflow gets, whatever lean-ci contains.
+permissions:
+  contents: read
+
 jobs:
   lean:
     uses: SZabolotnii/lean-ci/.github/workflows/lean.yml@v1
